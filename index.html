@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Kaluuuuuuuu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --glass: rgba(255, 255, 255, 0.92);
+        }
+
+        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; font-family: 'Poppins', sans-serif; }
+        
+        body {
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4, #ffd1ff, #a1c4fd);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+            display: flex; align-items: center; justify-content: center;
+            perspective: 1200px;
+        }
+
+        @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        /* Multi-Layered Stickers */
+        .sticker { position: absolute; pointer-events: none; animation: floatUp 6s linear forwards; }
+        .back-layer { z-index: 1; filter: blur(3px); opacity: 0.4; }
+        .front-layer { z-index: 1000; filter: drop-shadow(0 15px 15px rgba(0,0,0,0.1)); }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) rotate(0deg) scale(0.5); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-20vh) rotate(360deg) scale(2); opacity: 0; }
+        }
+
+        /* 3D Glassmorphic Container */
+        #main-ui { 
+            position: relative; z-index: 500; text-align: center; 
+            background: var(--glass); padding: 60px; border-radius: 40px;
+            backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.5);
+            box-shadow: 0 40px 100px rgba(255, 77, 109, 0.2); width: 85%; max-width: 600px;
+        }
+
+        h1 { font-family: 'Playfair Display', serif; color: #c9184a; font-size: 2.8rem; margin-bottom: 30px; }
+
+        .btn-container { display: flex; gap: 30px; align-items: center; justify-content: center; min-height: 250px; }
+
+        /* Tactile 3D Buttons */
+        #yesBtn {
+            background: #4ef037; color: white; border: none; padding: 22px 50px;
+            font-size: 24px; border-radius: 60px; cursor: pointer; font-weight: 600;
+            box-shadow: 0 12px 0 #38a327, 0 20px 40px rgba(0,0,0,0.1);
+            transition: all 0.1s ease; z-index: 1001;
+            animation: heartBeat 1.5s infinite;
+        }
+        #yesBtn:active { transform: translateY(8px); box-shadow: 0 4px 0 #38a327; }
+
+        @keyframes heartBeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+
+        #noBtn {
+            background: #fff; color: #ff4b2b; border: 1px solid #ffccd5; 
+            padding: 18px 40px; font-size: 20px; border-radius: 60px; cursor: pointer;
+            box-shadow: 0 8px 0 #f0f0f0; transition: 0.2s;
+        }
+
+        /* Celebration Screen */
+        #celebration-ui {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 255, 255, 0.96); z-index: 2000;
+            flex-direction: column; align-items: center; justify-content: center;
+            animation: fadeIn 1.5s ease-in;
+        }
+
+        .love-letter {
+            background: white; padding: 60px; border-radius: 4px;
+            box-shadow: 0 50px 100px rgba(0,0,0,0.05);
+            border: 1px solid #f0f0f0; text-align: center; max-width: 550px; width: 90%;
+            transform: rotate(-0.5deg); position: relative;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <audio id="romanticMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="main-ui">
+        <h1 id="question">kaluuuuuuuu, Will you be my valentine ? ✨</h1>
+        <div class="btn-container">
+            <button id="yesBtn" onclick="celebrate()">YES! 💖</button>
+            <button id="noBtn" onclick="handleNo()">No? 🥺</button>
+        </div>
+    </div>
+
+    <div id="celebration-ui">
+        <div class="love-letter">
+            <h1 style="font-style: italic; font-size: 3.5rem; margin-top: 0;">YAY! 🥰</h1>
+            <p style="color: #333; line-height: 2; font-size: 1.2rem; font-weight: 300;">
+                I knew you would say yes. You are the one I want to celebrate every Valentine with. 
+                I love you very, very much and will keep loving you forever. <br><br>
+                Choosing you is the best decision I ever made. 
+                please stay with me forever <br>
+                <b style="color: #c9184a; font-size: 1.4rem;">I love you! muwahhhhhhhhhhhhh</b>
+            </p>
+            <div style="font-size: 45px; margin-top: 30px;">🌹 💍 ✨ 🕊️ 💖</div>
+        </div>
+    </div>
+
+    <script>
+        let yesSize = 24;
+        const messages = ["sachi ho?🥺", "baby please say yesss😭", "aiyaaa mero mutu futyo💔", "don't you love me anymore😔", "mayai xaina tmlai mero"];
+        let msgIndex = 0;
+
+        function createSticker(layer) {
+            const stickers = ['❤️', '💖', '🌹', '✨', '🤍', '🥂', '🌸'];
+            const s = document.createElement('div');
+            s.className = `sticker ${layer}`;
+            s.innerHTML = stickers[Math.floor(Math.random() * stickers.length)];
+            s.style.left = Math.random() * 100 + "vw";
+            s.style.fontSize = layer === 'front-layer' ? '55px' : '30px';
+            s.style.animationDuration = (Math.random() * 3 + 4) + "s";
+            document.body.appendChild(s);
+            setTimeout(() => s.remove(), 7000);
+        }
+
+        // Layered background ambiance
+        setInterval(() => createSticker('back-layer'), 600);
+        setInterval(() => { if(Math.random() > 0.7) createSticker('front-layer') }, 1200);
+
+        function handleNo() {
+            yesSize += 65;
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            
+            yesBtn.style.fontSize = yesSize + 'px';
+            yesBtn.style.padding = (yesSize/2.2) + 'px ' + yesSize + 'px';
+            
+            noBtn.innerHTML = messages[msgIndex % messages.length];
+            noBtn.style.transform = `scale(${Math.max(1 - (msgIndex*0.12), 0.15)})`;
+            msgIndex++;
+
+            if (yesSize > 450) {
+                yesBtn.style.position = 'fixed';
+                yesBtn.style.top = '0'; yesBtn.style.left = '0';
+                yesBtn.style.width = '100vw'; yesBtn.style.height = '100vh';
+                yesBtn.style.borderRadius = '0';
+                yesBtn.innerHTML = "I ADORE YOU. CLICK YES! ❤️";
+                yesBtn.style.display = 'flex';
+                yesBtn.style.alignItems = 'center';
+                yesBtn.style.justifyContent = 'center';
+            }
+        }
+
+        function celebrate() {
+            const music = document.getElementById('romanticMusic');
+            music.volume = 0.5;
+            music.play();
+            
+            document.getElementById('main-ui').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('main-ui').style.display = 'none';
+                document.getElementById('celebration-ui').style.display = 'flex';
+                // Intense celebration stickers
+                setInterval(() => createSticker('front-layer'), 180);
+            }, 600);
+        }
+    </script>
+</body>
+</html>
